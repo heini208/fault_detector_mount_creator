@@ -28,8 +28,8 @@ class StarterTests(unittest.TestCase):
     def test_source_dimensions_are_converted_from_millimetres(self):
         document = starter.new_starter_document()
         vertices = document.collision_mesh().reshape(-1, 3)
-        np.testing.assert_allclose(vertices.min(axis=0), (0, -0.041, 0), atol=1e-8)
-        np.testing.assert_allclose(vertices.max(axis=0), (0.158, 0.038, 0.085), atol=1e-8)
+        np.testing.assert_allclose(vertices.min(axis=0), (0, -0.007, -0.002), atol=1e-8)
+        np.testing.assert_allclose(vertices.max(axis=0), (0.156, 0.038, 0.087), atol=1e-8)
 
     def test_bore_axes_align_with_reference_hole_axes(self):
         document = starter.new_starter_document()
@@ -39,7 +39,7 @@ class StarterTests(unittest.TestCase):
         for hole in reference["holes"]:
             with self.subTest(hole=hole["id"]):
                 x, y = (7.5, 30.5) if hole["id"].endswith("proximal") else (46.5, 23)
-                z = 85 if hole["id"].startswith("negative_y") else 0
+                z = 83.75 if hole["id"].startswith("negative_y") else 1.25
                 center_hand = document.placement.apply(np.array((x, y, z)) * 0.001)
                 axis_hand = np.array(hole["axis_hand"])
                 difference = center_hand - hole["center_hand_m"]

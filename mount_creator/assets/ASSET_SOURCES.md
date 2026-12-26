@@ -74,28 +74,27 @@ bytes, and a NUL byte. `id` and `revision` identify the versioned template.
 
 ## Supplied starter mount
 
-`starter_mount.stl` is an unchanged copy of the user-supplied
-`shapr3d_export_2026-10-11_17h07m.stl` (SHA-256
-`6c5eb185f4c6fc82b9ed6b783061994665fa2be703d2d3fb9730e5bbfefebdb6`).
-It contains 3,360 triangles and is interpreted in millimetres. Bounds are
-[0, -41, 0] to [158, 38, 85] mm. It passes the same structural mesh validation
-as imported geometry; no repair, decimation, stretching or reshaping is applied.
+`starter_mount.stl` contains the assembled housing from the supplied
+`shapr3d_export_2026-12-26_22h29m.3mf`. Its single solid already includes the lid.
+The 23,008 triangles are transformed to the starter frame in millimetres
+by (x, y, z) -> (x + 113, z + 65, 22.5 - y). Bounds are [0, -7, -2] to
+[156, 38, 87] mm. Both file hashes are recorded in the JSON file.
 
 `starter_mount.json` records the source units, hole measurements, rigid
 `hand_to_geometry` transform and fit limitations. Two pairs of coaxial bores
 have XY centers [7.5, 30.5] and [46.5, 23] mm, radius 2.1 mm, and axes along
-source Z. The side plates occupy source Z [0, 3.5] and [81.5, 85] mm. A rigid
+source Z. The side plates occupy source Z [1.25, 4.75] and [80.25, 83.75] mm. A rigid
 least-squares fit maps those four axes to the reference candidates in hand X/Z.
 The mount is centered across hand Y at the midpoint of the reference side
 planes (-0.508 mm); bore axes alone do not determine translation along Y.
 Source X faces forward, source Y faces up, and source Z faces negative hand Y.
 The resulting roll/pitch/yaw is [90, -1.17763687535, 0] degrees. The stored pose
-uses metres and an xyzw quaternion. Runtime geometry stays in the original
-source frame, converted to metres, with this pose stored once in the document.
+uses metres and an xyzw quaternion. Runtime geometry stays in the aligned
+starter frame, converted to metres, with this pose stored once in the document.
 
 Source hole pitch is 39.714607 mm, versus 39.628896 mm in the reference; the
 largest perpendicular axis residual is 0.045796 mm. This is mesh agreement, not
-physical calibration. The 78 mm source inner opening differs from the 84 mm
+physical calibration. The 75.5 mm source inner opening differs from the 84 mm
 reference accessory opening. Under this placement, the starter plates overlap
 the retained rear jaw surfaces in the approximate reference preview. Those
 surfaces may also be removed in the actual assembly; the physical removal
